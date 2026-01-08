@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bermain Bersama PAUD Islam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { box-sizing: border-box; }
+    * { font-family: 'Nunito', sans-serif; }
+    .arabic-font { font-family: 'Amiri', serif; }
+    .menu-card { transition: all 0.3s ease; cursor: pointer; }
+    .menu-card:hover { transform: translateY(-8px) scale(1.02); }
+    @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes pop { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-5px) rotate(2deg); } 75% { transform: translateY(5px) rotate(-2deg); } }
+    .animate-bounce-slow { animation: bounce-slow 2s infinite; }
+    .animate-wiggle { animation: wiggle 1s infinite; }
+    .animate-pop { animation: pop 0.5s ease-out forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .confetti { position: absolute; width: 10px; height: 10px; animation: fall 3s linear forwards; }
+    @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(500px) rotate(720deg); opacity: 0; } }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="min-h-full w-full bg-gradient-to-br from-sky-200 via-purple-200 to-pink-200">
+   <div id="class-selection" class="min-h-full p-4 md:p-6 flex flex-col items-center justify-center">
+    <div class="text-center mb-8">
+     <div class="inline-block animate-bounce-slow">
+      <img src="https://i.postimg.cc/bS85vwLC/IMG-20250315-WA0010.jpg" alt="Logo" class="w-24 h-24 md:w-32 md:h-32 rounded-full shadow-lg">
+     </div>
+     <p class="text-2xl md:text-3xl font-extrabold text-purple-700 mt-4 drop-shadow-lg">BERMAIN DAN BELAJAR</p>
+     <p class="text-lg md:text-xl text-purple-600 mt-3 font-semibold">Bermain Bersama PAUD Al-Hamdy Cirebon</p>
+     <p class="text-sm md:text-base text-purple-500 mt-2">v.1.0.0</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+     <div class="menu-card bg-gradient-to-br from-cyan-400 to-blue-500 rounded-3xl p-8 shadow-2xl text-center" onclick="selectClass('A')">
+      <div class="text-6xl mb-4 animate-bounce-slow">
+       <img src="https://i.postimg.cc/xJSkqwmG/huruf-A.jpg" alt="Kelas A" class="w-24 h-24 md:w-28 md:h-28 rounded-full mx-auto shadow-lg">
+      </div>
+      <h2 class="text-3xl font-bold text-white mb-2">Kelas A</h2>
+      <p class="text-white/90 font-semibold">Untuk pemula</p>
+     </div>
+     <div class="menu-card bg-gradient-to-br from-purple-400 to-pink-500 rounded-3xl p-8 shadow-2xl text-center" onclick="selectClass('B')">
+      <div class="text-6xl mb-4 animate-wiggle">
+       <img src="https://i.postimg.cc/f3Yy48Pj/huruf-b.jpg" alt="Kelas B" class="w-24 h-24 md:w-28 md:h-28 rounded-full mx-auto shadow-lg">
+      </div>
+      <h2 class="text-3xl font-bold text-white mb-2">Kelas B</h2>
+      <p class="text-white/90 font-semibold">Untuk lanjutan</p>
+     </div>
+    </div>
+   </div>
+   <div id="main-menu" class="hidden min-h-full p-4 md:p-6">
+    <div class="flex items-center justify-between mb-4"><button onclick="backToClassSelection()" class="bg-white/80 hover:bg-white px-4 py-2 rounded-full shadow-lg font-bold text-purple-600 transition-all hover:scale-105">🔙 Pilih Kelas</button>
+     <div></div>
+    </div>
+    <div class="text-center mb-6">
+     <div class="inline-block animate-bounce-slow">
+      <span class="text-5xl md:text-6xl">🌟</span>
+     </div>
+     <h1 id="app-title" class="text-2xl md:text-4xl font-extrabold text-purple-700 mt-2 drop-shadow-lg">Bermain Bersama PAUD Islam</h1>
+     <p id="class-badge" class="inline-block mt-2 bg-gradient-to-r from-blue-400 to-cyan-400 text-white px-4 py-1 rounded-full font-bold text-lg shadow-lg">Kelas A</p>
+    </div>
+    <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-6xl mx-auto"></div>
+   </div>
+   <div id="game-container" class="hidden min-h-full p-4"></div><!-- Copyright Footer -->
+   <footer class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 text-center mt-8">
+    <p class="font-semibold text-sm md:text-base">© 2026 Rumah Belajar Al Hamdy Cirebon</p>
+    <p class="text-xs md:text-sm text-white/80">Bermain &amp; Belajar Bersama dengan Ceria 🎓</p>
+   </footer>
+  </div>
+  <script>
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: { title: 'Bermain Bersama PAUD Islam' },
+        onConfigChange: async () => {},
+        mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+        mapToEditPanelValues: () => new Map()
+      });
+    }
+
+    const colorData10 = [
+      { warna: '#ff0000', nama: '�� Merah', id: 'merah' },
+      { warna: '#0000ff', nama: '🔵 Biru', id: 'biru' },
+      { warna: '#ffff00', nama: '🟡 Kuning', id: 'kuning' },
+      { warna: '#00aa00', nama: '🟢 Hijau', id: 'hijau' },
+      { warna: '#ff6600', nama: '🟠 Oranye', id: 'oranye' },
+      { warna: '#800080', nama: '🟣 Ungu', id: 'ungu' },
+      { warna: '#ffb6c1', nama: '🌸 Merah Muda', id: 'pink' },
+      { warna: '#8b4513', nama: '🟤 Cokelat', id: 'cokelat' },
+      { warna: '#000000', nama: '⚫ Hitam', id: 'hitam' },
+      { warna: '#ffffff', nama: '⚪ Putih', id: 'putih' }
+    ];
+
+    const bacaArabData = [
+      { arabic: 'الشمس', read: 'Asy-Syams', emoji: '☀️', meaning: 'Matahari' },
+      { arabic: 'القمر', read: 'Al-Qamar', emoji: '🌙', meaning: 'Bulan' },
+      { arabic: 'النجم', read: 'An-Najm', emoji: '⭐', meaning: 'Bintang' },
+      { arabic: 'الماء', read: 'Al-Maa', emoji: '💧', meaning: 'Air' },
+      { arabic: 'الأرض', read: 'Al-Ard', emoji: '🌍', meaning: 'Bumi' },
+      { arabic: 'الهواء', read: 'Al-Hawa', emoji: '💨', meaning: 'Udara' },
+      { arabic: 'ا����نار', read: 'An-Nar', emoji: '🔥', meaning: 'Api' },
+      { arabic: 'الثلج', read: 'At-Talj', emoji: '❄️', meaning: 'Salju' },
+      { arabic: 'المطر', read: 'Al-Matar', emoji: '🌧️', meaning: 'Hujan' },
+      { arabic: 'الغيم', read: 'Al-Ghayim', emoji: '☁️', meaning: 'Awan' }
+    ];
+
+    const membacaHurufArabKombinasiData = [
+      { arabics: ['ن', 'ت'], read: 'Nu-Ta' },
+      { arabics: ['ت', '��'], read: 'Ta-Nu' },
+      { arabics: ['س', 'ر'], read: 'Sin-Ra' },
+      { arabics: ['ر', 'س'], read: 'Ra-Sin' },
+      { arabics: ['ل', 'م'], read: 'Lam-Mim' },
+      { arabics: ['م', 'ل'], read: 'Mim-Lam' },
+      { arabics: ['ع', 'ل'], read: 'Ain-Lam' },
+      { arabics: ['ف', 'ي'], read: 'Fa-Ya' }
+    ];
+
+    const bacaLatinData = [
+      { word: 'KUCING', emoji: '🐱', meaning: 'Hewan berbulu' },
+      { word: 'BURUNG', emoji: '🐦', meaning: 'Terbang di langit' },
+      { word: 'IKAN', emoji: '🐟', meaning: 'Hidup di air' },
+      { word: 'BUNGA', emoji: '🌸', meaning: 'Tanaman cantik' },
+      { word: 'RUMAH', emoji: '🏠', meaning: 'Tempat tinggal' },
+      { word: 'MOBIL', emoji: '🚗', meaning: 'Kendaraan' },
+      { word: 'BUKU', emoji: '��', meaning: 'Untuk membaca' },
+      { word: 'APEL', emoji: '���', meaning: 'Buah merah' },
+      { word: 'POHON', emoji: '🌳', meaning: 'Tinggi besar' },
+      { word: 'MATAHARI', emoji: '☀️', meaning: 'Terang benderang' }
+    ];
+
+    const classMenus = {
+      A: [
+        { id: 'menulis-arab', title: 'Menulis Arab', emoji: '🖊️', color: 'from-indigo-400 to-blue-600', anim: 'animate-float', desc: 'ا-ي' },
+        { id: 'menulis-latin', title: 'Menulis Latin', emoji: '✏️', color: 'from-rose-400 to-pink-500', anim: 'animate-wiggle', desc: 'A-Z' },
+        { id: 'berhitung', title: 'Berhitung', emoji: '🔢', color: 'from-amber-400 to-orange-500', anim: 'animate-bounce-slow', desc: '1-10' },
+        { id: 'penjumlahan', title: 'Penjumlahan', emoji: '➕', color: 'from-fuchsia-400 to-pink-500', anim: 'animate-float', desc: '1-10' },
+        { id: 'pengurangan', title: 'Pengurangan', emoji: '➖', color: 'from-rose-400 to-red-500', anim: 'animate-bounce-slow', desc: '1-10' },
+        { id: 'jam', title: 'Belajar Jam', emoji: '⏰', color: 'from-amber-400 to-orange-500', anim: 'animate-float', desc: 'Waktu' },
+        { id: 'warna', title: 'Belajar Warna', emoji: '🎨', color: 'from-violet-400 to-purple-500', anim: 'animate-wiggle', desc: '10 Warna' },
+        { id: 'baca-latin', title: 'Membaca Latin', emoji: '📖', color: 'from-red-400 to-rose-500', anim: 'animate-wiggle', desc: 'Baca!' },
+        { id: 'kalender-masehi', title: 'Kalender Masehi', emoji: '📅', color: 'from-red-400 to-rose-500', anim: 'animate-bounce-slow', desc: '12 bulan' },
+        { id: 'mewarnai', title: 'Mewarnai', emoji: '🖍️', color: 'from-pink-400 to-rose-500', anim: 'animate-wiggle', desc: 'Kreatif' },
+        { id: 'gunting-tempel', title: 'Gunting Tempel', emoji: '✂️', color: 'from-blue-400 to-cyan-500', anim: 'animate-float', desc: 'Kreatif' },
+        { id: 'mencocok', title: 'Mencocok', emoji: '🎯', color: 'from-yellow-400 to-orange-500', anim: 'animate-bounce-slow', desc: 'Motorik' },
+        { id: 'mozaik', title: 'Mozaik', emoji: '🧩', color: 'from-purple-400 to-pink-500', anim: 'animate-wiggle', desc: 'Kreatif' },
+        { id: 'kolase', title: 'Kolase', emoji: '🎨', color: 'from-green-400 to-emerald-500', anim: 'animate-float', desc: 'Kreatif' }
+      ],
+      B: [
+        { id: 'menulis-latin', title: 'Menulis Latin', emoji: '✏️', color: 'from-rose-400 to-pink-500', anim: 'animate-wiggle', desc: 'A-Z' },
+        { id: 'menulis-arab', title: 'Menulis Arab', emoji: '🖊️', color: 'from-emerald-400 to-teal-500', anim: 'animate-float', desc: 'ا-ي' },
+        { id: 'berhitung', title: 'Berhitung', emoji: '🔢', color: 'from-amber-400 to-orange-500', anim: 'animate-bounce-slow', desc: '11-20' },
+        { id: 'penjumlahan', title: 'Penjumlahan', emoji: '➕', color: 'from-fuchsia-400 to-pink-500', anim: 'animate-float', desc: '11-20' },
+        { id: 'pengurangan', title: 'Pengurangan', emoji: '➖', color: 'from-rose-400 to-red-500', anim: 'animate-bounce-slow', desc: '11-20' },
+        { id: 'jam-digital', title: 'Tebak Jam', emoji: '⏱️', color: 'from-orange-400 to-red-500', anim: 'animate-bounce-slow', desc: 'Quiz' },
+        { id: 'baca-latin', title: 'Membaca Latin', emoji: '📖', color: 'from-red-400 to-rose-500', anim: 'animate-wiggle', desc: 'Baca!' },
+        { id: 'membaca-huruf-arab-kombinasi', title: 'Baca 2 Huruf Arab', emoji: '🔗', color: 'from-emerald-400 to-teal-500', anim: 'animate-wiggle', desc: 'نت-تن' },
+        { id: 'menu-list-arab', title: 'Daftar Arab', emoji: '📋', color: 'from-teal-400 to-cyan-500', anim: 'animate-bounce-slow', desc: 'Kosakata' },
+        { id: 'warna', title: 'Belajar Warna', emoji: '🎨', color: 'from-violet-400 to-purple-500', anim: 'animate-wiggle', desc: 'Warna' },
+        { id: 'kalender-masehi', title: 'Kalender Masehi', emoji: '📅', color: 'from-red-400 to-rose-500', anim: 'animate-bounce-slow', desc: '12 bulan' },
+        { id: 'kalender-hijriyah', title: 'Kalender Hijriyah', emoji: '🕌', color: 'from-green-400 to-emerald-500', anim: 'animate-float', desc: '12 bulan' },
+        { id: 'mewarnai', title: 'Mewarnai', emoji: '🖍️', color: 'from-pink-400 to-rose-500', anim: 'animate-wiggle', desc: 'Kreatif' },
+        { id: 'gunting-tempel', title: 'Gunting Tempel', emoji: '✂️', color: 'from-blue-400 to-cyan-500', anim: 'animate-float', desc: 'Kreatif' }
+      ]
+    };
+
+    let currentGame = null;
+    let currentClass = null;
+    let gameState = {};
+
+    function selectClass(classLetter) {
+      currentClass = classLetter;
+      renderMenuGrid();
+      document.getElementById('class-selection').classList.add('hidden');
+      document.getElementById('main-menu').classList.remove('hidden');
+      const badge = document.getElementById('class-badge');
+      if (classLetter === 'A') {
+        badge.textContent = 'Kelas A • 14 Permainan';
+        badge.className = 'inline-block mt-2 bg-gradient-to-r from-blue-400 to-cyan-400 text-white px-4 py-1 rounded-full font-bold text-lg shadow-lg';
+      } else {
+        badge.textContent = 'Kelas B • 14 Permainan';
+        badge.className = 'inline-block mt-2 bg-gradient-to-r from-purple-400 to-pink-400 text-white px-4 py-1 rounded-full font-bold text-lg shadow-lg';
+      }
+    }
+
+    function renderMenuGrid() {
+      const menuGrid = document.getElementById('menu-grid');
+      menuGrid.innerHTML = '';
+      const menus = classMenus[currentClass] || classMenus.A;
+      menus.forEach(menu => {
+        const card = document.createElement('div');
+        card.className = `menu-card bg-gradient-to-br ${menu.color} rounded-3xl p-4 shadow-xl cursor-pointer`;
+        card.onclick = () => openGame(menu.id);
+        card.innerHTML = `<div class="text-center"><div class="text-4xl md:text-5xl mb-2 ${menu.anim}">${menu.emoji}</div><h3 class="text-white font-bold text-sm md:text-base">${menu.title}</h3><p class="text-white/80 text-xs mt-1">${menu.desc}</p></div>`;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function backToClassSelection() {
+      document.getElementById('main-menu').classList.add('hidden');
+      document.getElementById('class-selection').classList.remove('hidden');
+      document.getElementById('game-container').classList.add('hidden');
+      currentGame = null;
+      gameState = {};
+    }
+
+    function backToMenu() {
+      document.getElementById('main-menu').classList.remove('hidden');
+      document.getElementById('game-container').classList.add('hidden');
+      currentGame = null;
+      gameState = {};
+    }
+
+    function gameHeader(title, emoji) {
+      return `<div class="flex items-center justify-between mb-4"><button onclick="backToMenu()" class="bg-white/80 hover:bg-white px-4 py-2 rounded-full shadow-lg font-bold text-purple-600 transition-all hover:scale-105">← Kembali</button><h2 class="text-xl md:text-2xl font-bold text-purple-700 flex items-center gap-2"><span class="text-3xl">${emoji}</span> ${title}</h2><div class="w-20"></div></div>`;
+    }
+
+    function showReward() {
+      const container = document.getElementById('game-container');
+      const flowers = ['🌸', '🌺', '🌼', '🌻', '🌷', '🌹', '🏵️', '💐'];
+      const fireworks = ['💥', '✨', '⭐', '🎆', '🎇'];
+      
+      // Taburan bunga jatuh
+      for (let i = 0; i < 50; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'confetti';
+        flower.style.left = Math.random() * 100 + '%';
+        flower.style.top = '-20px';
+        flower.style.animationDelay = Math.random() * 0.6 + 's';
+        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.fontSize = `${Math.random() * 20 + 24}px`;
+        flower.style.background = 'none';
+        flower.style.animation = 'fall 3.5s linear forwards';
+        flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(flower);
+        setTimeout(() => flower.remove(), 3500);
+      }
+      
+      // Petasan meledak di tengah layar
+      for (let i = 0; i < 40; i++) {
+        const firework = document.createElement('div');
+        firework.className = 'confetti';
+        firework.style.left = '50%';
+        firework.style.top = '50%';
+        firework.textContent = fireworks[Math.floor(Math.random() * fireworks.length)];
+        firework.style.fontSize = `${Math.random() * 24 + 20}px`;
+        firework.style.background = 'none';
+        firework.style.animationDelay = `${Math.random() * 0.3}s`;
+        
+        // Animasi ledakan keluar dari tengah
+        const angle = (Math.random() * Math.PI * 2);
+        const distance = Math.random() * 200 + 100;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        
+        firework.style.animation = 'none';
+        firework.style.transition = 'all 0.8s ease-out';
+        
+        container.appendChild(firework);
+        
+        setTimeout(() => {
+          firework.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`;
+          firework.style.opacity = '0';
+        }, 10);
+        
+        setTimeout(() => firework.remove(), 1000);
+      }
+      
+      // Ledakan besar di beberapa tempat acak
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const explosion = document.createElement('div');
+          explosion.style.position = 'fixed';
+          explosion.style.left = Math.random() * 80 + 10 + '%';
+          explosion.style.top = Math.random() * 60 + '%';
+          explosion.style.fontSize = '48px';
+          explosion.textContent = '�����';
+          explosion.style.pointerEvents = 'none';
+          explosion.style.animation = 'pop 0.6s ease-out forwards';
+          container.appendChild(explosion);
+          setTimeout(() => explosion.remove(), 600);
+        }, i * 150);
+      }
+    }
+
+    function openGame(gameId) {
+      currentGame = gameId;
+      document.getElementById('main-menu').classList.add('hidden');
+      document.getElementById('game-container').classList.remove('hidden');
+      
+      switch(gameId) {
+        case 'menulis-latin': renderMenulisLatin(); break;
+        case 'menulis-arab': renderMenulisArab(); break;
+        case 'membaca-huruf-arab-kombinasi': renderMembacaHurufArabKombinasi(); break;
+        case 'berhitung': renderBerhitung(); break;
+        case 'penjumlahan': renderPenjumlahan(); break;
+        case 'pengurangan': renderPengurangan(); break;
+        case 'perkalian': renderPerkalian(); break;
+        case 'pembagian': renderPembagian(); break;
+        case 'jam': renderJam(); break;
+        case 'jam-digital': renderJamDigital(); break;
+        case 'baca-latin': renderBacaLatin(); break;
+        case 'menu-list-arab': renderMenuListArab(); break;
+        case 'warna': renderWarna(); break;
+        case 'kalender-masehi': renderKalenderMasehi(); break;
+        case 'kalender-hijriyah': renderKalenderHijriyah(); break;
+        case 'mewarnai': renderMewarnai(); break;
+        case 'gunting-tempel': renderGuntingTempel(); break;
+        case 'mencocok': renderMencocok(); break;
+        case 'mozaik': renderMozaik(); break;
+        case 'kolase': renderKolase(); break;
+      }
+    }
+
+    // ==================== MENULIS LATIN ====================
+    function renderMenulisLatin() {
+      gameState.letterIndex = 0;
+      gameState.traced = false;
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Menulis Huruf Latin', '✏️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-purple-600 font-semibold mb-4">Sentuh huruf untuk menulis! ✏️</p>
+          <div class="flex justify-center mb-6">
+            <div id="letter-display" class="w-48 h-48 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-3xl flex items-center justify-center shadow-inner border-4 border-dashed border-orange-300 cursor-pointer transition-all hover:scale-105">
+              <span id="current-letter" class="text-8xl font-bold text-orange-500 transition-all">${letters[0]}</span>
+            </div>
+          </div>
+          <div id="trace-feedback" class="text-center mb-4 h-12"><p class="text-gray-500">Sentuh huruf untuk berlatih menulis!</p></div>
+          <div class="flex justify-center gap-4 mb-6">
+            <button onclick="prevLatinLetter()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">← Sebelum</button>
+            <button onclick="nextLatinLetter()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Berikut ��</button>
+          </div>
+          <div class="flex justify-center gap-2 flex-wrap">
+            ${letters.map((l, i) => `<button onclick="goToLatinLetter(${i})" class="w-10 h-10 rounded-full font-bold text-lg shadow transition-all hover:scale-110 ${i === 0 ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-600'}" id="latin-btn-${i}">${l}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      gameState.latinLetters = letters;
+      setTimeout(() => {
+        document.getElementById('letter-display').onclick = traceLetter;
+      }, 50);
+    }
+
+    function traceLetter() {
+      if (gameState.traced) return;
+      gameState.traced = true;
+      const letterEl = document.getElementById('current-letter');
+      const feedback = document.getElementById('trace-feedback');
+      letterEl.classList.add('animate-pop');
+      letterEl.style.color = '#22c55e';
+      feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">⭐</span><span class="text-green-600 font-bold text-xl">Hebat! Bagus sekali!</span><span class="text-3xl animate-bounce-slow">⭐</span></div>`;
+      showReward();
+    }
+
+    function prevLatinLetter() {
+      const letters = gameState.latinLetters || ['A'];
+      gameState.letterIndex = (gameState.letterIndex - 1 + letters.length) % letters.length;
+      updateLatinDisplay();
+    }
+
+    function nextLatinLetter() {
+      const letters = gameState.latinLetters || ['A'];
+      gameState.letterIndex = (gameState.letterIndex + 1) % letters.length;
+      updateLatinDisplay();
+    }
+
+    function goToLatinLetter(index) {
+      gameState.letterIndex = index;
+      updateLatinDisplay();
+    }
+
+    function updateLatinDisplay() {
+      const letterEl = document.getElementById('current-letter');
+      const feedback = document.getElementById('trace-feedback');
+      const letters = gameState.latinLetters || ['A'];
+      letterEl.textContent = letters[gameState.letterIndex];
+      letterEl.style.color = '#f97316';
+      letterEl.classList.remove('animate-pop');
+      feedback.innerHTML = '<p class="text-gray-500">Sentuh huruf untuk berlatih menulis!</p>';
+      gameState.traced = false;
+      letters.forEach((_, i) => {
+        const btn = document.getElementById(`latin-btn-${i}`);
+        if (btn) btn.className = i === gameState.letterIndex ? 'w-10 h-10 rounded-full font-bold text-lg shadow transition-all hover:scale-110 bg-orange-500 text-white' : 'w-10 h-10 rounded-full font-bold text-lg shadow transition-all hover:scale-110 bg-gray-200 text-gray-600';
+      });
+    }
+
+    // ==================== MENULIS ARAB ====================
+    function renderMenulisArab() {
+      gameState.arabIndex = 0;
+      gameState.arabTraced = false;
+      const arabicLetters = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','��','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+      const arabicNames = ['Alif','Ba','Ta','Tsa','Jim','Ha','Kho','Dal','Dzal','Ra','Zai','Sin','Syin','Shad','Dhad','Thad','Dha','Ain','Ghain','Fa','Qaf','Kaf','Lam','Mim','Nun','Ha','Waw','Ya'];
+      gameState.arabLetters = arabicLetters;
+      gameState.arabNames = arabicNames;
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Menulis Huruf Arab', '🖊️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-teal-600 font-semibold mb-4">Sentuh huruf untuk menulis! ✨</p>
+          <div class="flex justify-center mb-6">
+            <div id="arab-touch-area" class="w-48 h-48 bg-gradient-to-br from-emerald-100 to-teal-100 rounded-3xl flex flex-col items-center justify-center shadow-inner border-4 border-dashed border-teal-300 cursor-pointer transition-all hover:scale-105">
+              <span id="current-arab-letter" class="text-8xl arabic-font text-teal-600">${arabicLetters[0]}</span>
+              <span id="current-arab-name" class="text-lg font-bold text-teal-500 mt-2">${arabicNames[0]}</span>
+            </div>
+          </div>
+          <div id="arab-trace-feedback" class="text-center mb-4 h-12"><p class="text-gray-500">Sentuh huruf untuk berlatih menulis!</p></div>
+          <div class="flex justify-center gap-4 mb-6">
+            <button onclick="prevArabLetter()" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">← Sebelum</button>
+            <button onclick="nextArabLetter()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Berikut ��</button>
+          </div>
+          <div class="flex justify-center gap-2 flex-wrap max-h-24 overflow-y-auto p-2">
+            ${arabicLetters.map((l,i) => `<button onclick="goToArabLetter(${i})" class="w-12 h-12 rounded-full font-bold text-xl arabic-font shadow transition-all hover:scale-110 ${i===0?'bg-teal-500 text-white':'bg-gray-200 text-gray-600'}" id="arab-btn-${i}">${l}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        document.getElementById('arab-touch-area').onclick = () => traceArabLetter();
+      }, 50);
+    }
+
+    function traceArabLetter() {
+      if (gameState.arabTraced) return;
+      gameState.arabTraced = true;
+      const letterEl = document.getElementById('current-arab-letter');
+      const feedback = document.getElementById('arab-trace-feedback');
+      letterEl.classList.add('animate-pop');
+      letterEl.style.color = '#22c55e';
+      feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold">ممتاز!</span><span class="text-3xl animate-bounce-slow">🌟</span></div>`;
+      showReward();
+    }
+
+    function prevArabLetter() {
+      gameState.arabIndex = (gameState.arabIndex - 1 + gameState.arabLetters.length) % gameState.arabLetters.length;
+      updateArabDisplay();
+    }
+
+    function nextArabLetter() {
+      gameState.arabIndex = (gameState.arabIndex + 1) % gameState.arabLetters.length;
+      updateArabDisplay();
+    }
+
+    function goToArabLetter(index) {
+      gameState.arabIndex = index;
+      updateArabDisplay();
+    }
+
+    function updateArabDisplay() {
+      document.getElementById('current-arab-letter').textContent = gameState.arabLetters[gameState.arabIndex];
+      document.getElementById('current-arab-name').textContent = gameState.arabNames[gameState.arabIndex];
+      document.getElementById('current-arab-letter').style.color = '#0d9488';
+      document.getElementById('current-arab-letter').classList.remove('animate-pop');
+      document.getElementById('arab-trace-feedback').innerHTML = '<p class="text-gray-500">Sentuh huruf untuk berlatih menulis!</p>';
+      gameState.arabTraced = false;
+      gameState.arabLetters.forEach((_, i) => {
+        const btn = document.getElementById(`arab-btn-${i}`);
+        if (btn) btn.className = i === gameState.arabIndex ? 'w-12 h-12 rounded-full font-bold text-xl arabic-font shadow transition-all hover:scale-110 bg-teal-500 text-white' : 'w-12 h-12 rounded-full font-bold text-xl arabic-font shadow transition-all hover:scale-110 bg-gray-200 text-gray-600';
+      });
+    }
+
+    // ==================== BERHITUNG ====================
+    function renderBerhitung() {
+      const container = document.getElementById('game-container');
+      gameState.countScore = 0;
+      gameState.countQuestion = generateCountQuestion();
+      container.innerHTML = `
+        ${gameHeader('Ayo Berhitung!', '🔢')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-orange-600 font-semibold mb-4">Hitung jumlah gambar! 🎯</p>
+          <div class="mt-2 text-center mb-4"><span class="inline-flex items-center gap-2 bg-yellow-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="count-score" class="font-bold text-xl text-yellow-600">0</span></span></div>
+          <div id="count-question" class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 mb-6 min-h-40 flex items-center justify-center flex-wrap gap-3">
+            ${renderCountQuestion()}
+          </div>
+          <div id="count-options" class="grid grid-cols-5 gap-3 max-w-md mx-auto">
+            ${renderCountOptions()}
+          </div>
+          <div id="count-feedback" class="text-center mt-4 h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateCountQuestion() {
+      let count = currentClass === 'A' ? Math.floor(Math.random() * 10) + 1 : Math.floor(Math.random() * 10) + 11;
+      const emojis = ['🍎', '🍊', '���', '🍇', '🍓', '🌸', '❤️', '⭐', '🐟', '🌸'];
+      const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+      return { count, emoji };
+    }
+
+    function renderCountQuestion() {
+      const { count, emoji } = gameState.countQuestion;
+      let items = '';
+      for (let i = 0; i < count; i++) {
+        items += `<span class="text-4xl md:text-5xl animate-pop" style="animation-delay: ${i * 0.1}s">${emoji}</span>`;
+      }
+      return items;
+    }
+
+    function renderCountOptions() {
+      const correct = gameState.countQuestion.count;
+      let options = [];
+      let start = currentClass === 'A' ? 1 : 11;
+      let end = currentClass === 'A' ? 10 : 20;
+      for (let i = start; i <= end; i++) {
+        options.push(`<button onclick="checkCount(${i})" class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-orange-400 to-amber-500 hover:from-orange-500 hover:to-amber-600 text-white rounded-xl font-bold text-xl shadow-lg transition-all hover:scale-110" id="count-opt-${i}">${i}</button>`);
+      }
+      return options.join('');
+    }
+
+    function checkCount(answer) {
+      const correct = gameState.countQuestion.count;
+      const feedback = document.getElementById('count-feedback');
+      const btn = document.getElementById(`count-opt-${answer}`);
+      if (answer === correct) {
+        gameState.countScore++;
+        document.getElementById('count-score').textContent = gameState.countScore;
+        btn.classList.add('bg-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! Hebat!</span><span class="text-3xl animate-bounce-slow">���</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.countQuestion = generateCountQuestion();
+          document.getElementById('count-question').innerHTML = renderCountQuestion();
+          document.getElementById('count-options').innerHTML = renderCountOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-400');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi ya! 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-400'), 500);
+      }
+    }
+
+    // ==================== PENJUMLAHAN ====================
+    function renderPenjumlahan() {
+      const container = document.getElementById('game-container');
+      gameState.additionScore = 0;
+      gameState.additionQuestion = generateAdditionQuestion();
+      container.innerHTML = `
+        ${gameHeader('Penjumlahan', '➕')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-pink-600 font-semibold mb-4">Jumlahkan dan pilih jawaban! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-pink-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="addition-score" class="font-bold text-xl text-pink-600">0</span></span></div>
+          <div id="addition-question" class="bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-8 mb-6 min-h-40 flex items-center justify-center">
+            ${renderAdditionQuestion()}
+          </div>
+          <div id="addition-options" class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${renderAdditionOptions()}
+          </div>
+          <div id="addition-feedback" class="text-center mt-4 h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateAdditionQuestion() {
+      let num1, num2, max = currentClass === 'A' ? 5 : 10;
+      num1 = Math.floor(Math.random() * max) + 1;
+      num2 = Math.floor(Math.random() * max) + 1;
+      return { num1, num2, answer: num1 + num2 };
+    }
+
+    function renderAdditionQuestion() {
+      const { num1, num2 } = gameState.additionQuestion;
+      let items1 = '', items2 = '';
+      for (let i = 0; i < num1; i++) items1 += `<span class="text-4xl md:text-5xl animate-pop" style="animation-delay: ${i * 0.1}s">🔵</span>`;
+      for (let i = 0; i < num2; i++) items2 += `<span class="text-4xl md:text-5xl animate-pop" style="animation-delay: ${(i + num1) * 0.1}s">🔴</span>`;
+      return `<div class="flex flex-col items-center gap-6"><div class="flex flex-wrap justify-center gap-3">${items1}</div><div class="text-4xl font-bold text-pink-600">+</div><div class="flex flex-wrap justify-center gap-3">${items2}</div><div class="text-4xl font-bold text-pink-600">=</div><div class="text-5xl font-bold text-pink-500">?</div></div>`;
+    }
+
+    function renderAdditionOptions() {
+      const { answer } = gameState.additionQuestion;
+      let options = [answer];
+      while (options.length < 3) {
+        let fake = Math.floor(Math.random() * 20) + 1;
+        if (!options.includes(fake)) options.push(fake);
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map(opt => `<button onclick="checkAddition(${opt})" class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white rounded-2xl font-bold text-2xl md:text-3xl shadow-lg transition-all hover:scale-110" id="add-opt-${opt}">${opt}</button>`).join('');
+    }
+
+    function checkAddition(answer) {
+      const correct = gameState.additionQuestion.answer;
+      const feedback = document.getElementById('addition-feedback');
+      const btn = document.getElementById(`add-opt-${answer}`);
+      if (answer === correct) {
+        gameState.additionScore++;
+        document.getElementById('addition-score').textContent = gameState.additionScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">${gameState.additionQuestion.num1} + ${gameState.additionQuestion.num2} = ${correct}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.additionQuestion = generateAdditionQuestion();
+          document.getElementById('addition-question').innerHTML = renderAdditionQuestion();
+          document.getElementById('addition-options').innerHTML = renderAdditionOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-400');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correct} 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-400'), 500);
+      }
+    }
+
+    // ==================== PENGURANGAN ====================
+    function renderPengurangan() {
+      const container = document.getElementById('game-container');
+      gameState.subtractionScore = 0;
+      gameState.subtractionQuestion = generateSubtractionQuestion();
+      container.innerHTML = `
+        ${gameHeader('Pengurangan', '➖')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-rose-600 font-semibold mb-4">Kurangkan dan pilih jawaban! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-rose-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="subtraction-score" class="font-bold text-xl text-rose-600">0</span></span></div>
+          <div id="subtraction-question" class="bg-gradient-to-br from-rose-50 to-red-50 rounded-2xl p-8 mb-6 min-h-40 flex items-center justify-center">
+            ${renderSubtractionQuestion()}
+          </div>
+          <div id="subtraction-options" class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${renderSubtractionOptions()}
+          </div>
+          <div id="subtraction-feedback" class="text-center mt-4 h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateSubtractionQuestion() {
+      let num1, num2, max = currentClass === 'A' ? 10 : 20;
+      num1 = Math.floor(Math.random() * max) + (currentClass === 'A' ? 1 : 11);
+      num2 = Math.floor(Math.random() * num1);
+      return { num1, num2, answer: num1 - num2 };
+    }
+
+    function renderSubtractionQuestion() {
+      const { num1, num2 } = gameState.subtractionQuestion;
+      let items1 = '';
+      for (let i = 0; i < num1; i++) items1 += `<span class="text-4xl md:text-5xl animate-pop" style="animation-delay: ${i * 0.1}s">🔵</span>`;
+      return `<div class="flex flex-col items-center gap-6"><div class="flex flex-wrap justify-center gap-3">${items1}</div><div class="text-4xl font-bold text-rose-600">-</div><div class="text-3xl text-rose-500 font-bold">${num2} diambil</div><div class="text-4xl font-bold text-rose-600">=</div><div class="text-5xl font-bold text-rose-500">?</div></div>`;
+    }
+
+    function renderSubtractionOptions() {
+      const { answer } = gameState.subtractionQuestion;
+      let options = [answer];
+      while (options.length < 3) {
+        let fake = Math.floor(Math.random() * 20) + 1;
+        if (!options.includes(fake)) options.push(fake);
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map(opt => `<button onclick="checkSubtraction(${opt})" class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-rose-400 to-red-500 hover:from-rose-500 hover:to-red-600 text-white rounded-2xl font-bold text-2xl md:text-3xl shadow-lg transition-all hover:scale-110" id="sub-opt-${opt}">${opt}</button>`).join('');
+    }
+
+    function checkSubtraction(answer) {
+      const correct = gameState.subtractionQuestion.answer;
+      const feedback = document.getElementById('subtraction-feedback');
+      const btn = document.getElementById(`sub-opt-${answer}`);
+      if (answer === correct) {
+        gameState.subtractionScore++;
+        document.getElementById('subtraction-score').textContent = gameState.subtractionScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">${gameState.subtractionQuestion.num1} - ${gameState.subtractionQuestion.num2} = ${correct}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.subtractionQuestion = generateSubtractionQuestion();
+          document.getElementById('subtraction-question').innerHTML = renderSubtractionQuestion();
+          document.getElementById('subtraction-options').innerHTML = renderSubtractionOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-600');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correct} 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-600'), 500);
+      }
+    }
+
+    // ==================== PERKALIAN ====================
+    function renderPerkalian() {
+      const container = document.getElementById('game-container');
+      gameState.multiplyScore = 0;
+      gameState.multiplyQuestion = generateMultiplyQuestion();
+      container.innerHTML = `
+        ${gameHeader('Perkalian', '✖️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-indigo-600 font-semibold mb-4">Kalikan dan pilih jawaban! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-indigo-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="multiply-score" class="font-bold text-xl text-indigo-600">0</span></span></div>
+          <div id="multiply-question" class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl p-8 mb-6 min-h-40 flex items-center justify-center">
+            ${renderMultiplyQuestion()}
+          </div>
+          <div id="multiply-options" class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${renderMultiplyOptions()}
+          </div>
+          <div id="multiply-feedback" class="text-center mt-4 h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateMultiplyQuestion() {
+      const num1 = Math.floor(Math.random() * 5) + 1;
+      const num2 = Math.floor(Math.random() * 5) + 1;
+      return { num1, num2, answer: num1 * num2 };
+    }
+
+    function renderMultiplyQuestion() {
+      const { num1, num2 } = gameState.multiplyQuestion;
+      let grid = '';
+      for (let i = 0; i < num1; i++) {
+        for (let j = 0; j < num2; j++) {
+          grid += `<span class="text-3xl animate-pop" style="animation-delay: ${(i * num2 + j) * 0.05}s">⭐</span>`;
+        }
+      }
+      return `<div class="flex flex-col items-center gap-6"><div class="grid gap-2" style="grid-template-columns: repeat(${Math.max(num2, 1)}, 1fr);">${grid}</div><div class="text-4xl font-bold text-indigo-600">×</div><div class="flex gap-8 text-2xl"><div class="text-center"><div class="font-bold text-indigo-600">${num1}</div><div class="text-xs text-gray-500">baris</div></div><div class="text-center"><div class="font-bold text-indigo-600">${num2}</div><div class="text-xs text-gray-500">kolom</div></div></div><div class="text-4xl font-bold text-indigo-600">=</div><div class="text-5xl font-bold text-indigo-500">?</div></div>`;
+    }
+
+    function renderMultiplyOptions() {
+      const { answer } = gameState.multiplyQuestion;
+      let options = [answer];
+      while (options.length < 3) {
+        let fake = Math.floor(Math.random() * 25) + 1;
+        if (!options.includes(fake)) options.push(fake);
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map(opt => `<button onclick="checkMultiply(${opt})" class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-indigo-400 to-blue-500 hover:from-indigo-500 hover:to-blue-600 text-white rounded-2xl font-bold text-2xl md:text-3xl shadow-lg transition-all hover:scale-110" id="mult-opt-${opt}">${opt}</button>`).join('');
+    }
+
+    function checkMultiply(answer) {
+      const correct = gameState.multiplyQuestion.answer;
+      const feedback = document.getElementById('multiply-feedback');
+      const btn = document.getElementById(`mult-opt-${answer}`);
+      if (answer === correct) {
+        gameState.multiplyScore++;
+        document.getElementById('multiply-score').textContent = gameState.multiplyScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">${gameState.multiplyQuestion.num1} × ${gameState.multiplyQuestion.num2} = ${correct}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.multiplyQuestion = generateMultiplyQuestion();
+          document.getElementById('multiply-question').innerHTML = renderMultiplyQuestion();
+          document.getElementById('multiply-options').innerHTML = renderMultiplyOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-400');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correct} 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-400'), 500);
+      }
+    }
+
+    // ==================== PEMBAGIAN ====================
+    function renderPembagian() {
+      const container = document.getElementById('game-container');
+      gameState.divideScore = 0;
+      gameState.divideQuestion = generateDivideQuestion();
+      container.innerHTML = `
+        ${gameHeader('Pembagian', '➗')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-cyan-600 font-semibold mb-4">Bagi dan pilih jawaban! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-cyan-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="divide-score" class="font-bold text-xl text-cyan-600">0</span></span></div>
+          <div id="divide-question" class="bg-gradient-to-br from-cyan-50 to-teal-50 rounded-2xl p-8 mb-6 min-h-40 flex items-center justify-center">
+            ${renderDivideQuestion()}
+          </div>
+          <div id="divide-options" class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${renderDivideOptions()}
+          </div>
+          <div id="divide-feedback" class="text-center mt-4 h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateDivideQuestion() {
+      const answer = Math.floor(Math.random() * 5) + 1;
+      const divisor = Math.floor(Math.random() * 5) + 1;
+      const dividend = answer * divisor;
+      return { dividend, divisor, answer };
+    }
+
+    function renderDivideQuestion() {
+      const { dividend, divisor } = gameState.divideQuestion;
+      let items = '';
+      for (let i = 0; i < dividend; i++) {
+        items += `<span class="text-3xl animate-pop" style="animation-delay: ${i * 0.05}s">🍎</span>`;
+      }
+      return `<div class="flex flex-col items-center gap-6"><div class="flex flex-wrap justify-center gap-2 max-w-xs">${items}</div><div class="text-4xl font-bold text-cyan-600">÷ ${divisor}</div><div class="text-sm text-cyan-600 font-semibold">Dibagi ${divisor} bagian sama rata</div><div class="text-4xl font-bold text-cyan-600">=</div><div class="text-5xl font-bold text-cyan-500">?</div></div>`;
+    }
+
+    function renderDivideOptions() {
+      const { answer } = gameState.divideQuestion;
+      let options = [answer];
+      while (options.length < 3) {
+        let fake = Math.floor(Math.random() * 25) + 1;
+        if (!options.includes(fake)) options.push(fake);
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map(opt => `<button onclick="checkDivide(${opt})" class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-cyan-400 to-teal-500 hover:from-cyan-500 hover:to-teal-600 text-white rounded-2xl font-bold text-2xl md:text-3xl shadow-lg transition-all hover:scale-110" id="div-opt-${opt}">${opt}</button>`).join('');
+    }
+
+    function checkDivide(answer) {
+      const correct = gameState.divideQuestion.answer;
+      const feedback = document.getElementById('divide-feedback');
+      const btn = document.getElementById(`div-opt-${answer}`);
+      if (answer === correct) {
+        gameState.divideScore++;
+        document.getElementById('divide-score').textContent = gameState.divideScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">${gameState.divideQuestion.dividend} ÷ ${gameState.divideQuestion.divisor} = ${correct}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.divideQuestion = generateDivideQuestion();
+          document.getElementById('divide-question').innerHTML = renderDivideQuestion();
+          document.getElementById('divide-options').innerHTML = renderDivideOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-400');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correct} 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-400'), 500);
+      }
+    }
+
+    // ==================== JAM ====================
+    function renderJam() {
+      gameState.jamIndex = 0;
+      const contohWaktu = [
+        { jam: '06', menit: '00', deskripsi: 'Pagi', aktivitas: 'Sarapan pagi 🥣' },
+        { jam: '07', menit: '30', deskripsi: 'Pagi', aktivitas: 'Berangkat sekolah 🎒' },
+        { jam: '09', menit: '00', deskripsi: 'Pagi', aktivitas: 'Belajar di sekolah ��' },
+        { jam: '12', menit: '00', deskripsi: 'Siang', aktivitas: 'Makan siang 🍚' },
+        { jam: '13', menit: '30', deskripsi: 'Siang', aktivitas: 'Istirahat siang 😴' },
+        { jam: '15', menit: '00', deskripsi: 'Sore', aktivitas: 'Bermain 🎮' },
+        { jam: '16', menit: '30', deskripsi: 'Sore', aktivitas: 'Minum susu 🥛' },
+        { jam: '18', menit: '00', deskripsi: 'Malam', aktivitas: 'Makan malam 🍖' },
+        { jam: '19', menit: '30', deskripsi: 'Malam', aktivitas: 'Belajar lagi 📖' },
+        { jam: '21', menit: '00', deskripsi: 'Malam', aktivitas: 'Tidur 😴' }
+      ];
+      gameState.contohWaktu = contohWaktu;
+      const container = document.getElementById('game-container');
+      const jam = contohWaktu[0];
+      container.innerHTML = `
+        ${gameHeader('Belajar Jam', '⏰')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-amber-600 font-semibold mb-6">Pelajari waktu dalam sehari! ⏱️</p>
+          <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-3xl p-8 text-center mb-6">
+            <div class="text-7xl mb-4 animate-float">⏰</div>
+            <div id="jam-display" class="text-8xl font-bold text-orange-600 mb-2 font-mono">${jam.jam}:${jam.menit}</div>
+            <div id="jam-deskripsi" class="text-3xl font-bold text-amber-700 mb-4">${jam.deskripsi}</div>
+            <div id="jam-aktivitas" class="text-2xl text-amber-600">${jam.aktivitas}</div>
+          </div>
+          <div class="flex justify-center gap-4">
+            <button onclick="prevJam()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">← Sebelum</button>
+            <button onclick="nextJam()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Berikut →</button>
+          </div>
+          <div class="mt-6 grid grid-cols-4 gap-2 p-3 bg-amber-50 rounded-xl">
+            ${contohWaktu.map((j, i) => `<button onclick="goToJam(${i})" class="px-2 py-2 rounded-lg text-sm font-bold shadow transition-all hover:scale-105 ${i === 0 ? 'bg-orange-500 text-white' : 'bg-gray-200 text-gray-700'}" id="jam-btn-${i}">${j.jam}:${j.menit}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateJamDisplay() {
+      const jam = gameState.contohWaktu[gameState.jamIndex];
+      document.getElementById('jam-display').textContent = `${jam.jam}:${jam.menit}`;
+      document.getElementById('jam-deskripsi').textContent = jam.deskripsi;
+      document.getElementById('jam-aktivitas').textContent = jam.aktivitas;
+      gameState.contohWaktu.forEach((_, i) => {
+        const btn = document.getElementById(`jam-btn-${i}`);
+        if (btn) {
+          btn.className = i === gameState.jamIndex ? 'px-2 py-2 rounded-lg text-sm font-bold shadow transition-all hover:scale-105 bg-orange-500 text-white' : 'px-2 py-2 rounded-lg text-sm font-bold shadow transition-all hover:scale-105 bg-gray-200 text-gray-700';
+        }
+      });
+    }
+
+    function prevJam() {
+      gameState.jamIndex = (gameState.jamIndex - 1 + gameState.contohWaktu.length) % gameState.contohWaktu.length;
+      updateJamDisplay();
+    }
+
+    function nextJam() {
+      gameState.jamIndex = (gameState.jamIndex + 1) % gameState.contohWaktu.length;
+      updateJamDisplay();
+    }
+
+    function goToJam(index) {
+      gameState.jamIndex = index;
+      updateJamDisplay();
+    }
+
+    // ==================== JAM DIGITAL ====================
+    function renderJamDigital() {
+      gameState.jamDigitalScore = 0;
+      gameState.jamDigitalQuestion = generateJamDigitalQuestion();
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Tebak Jam', '⏱️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <p class="text-center text-indigo-600 font-semibold mb-4">Lihat jam analog, pilih jam digitalnya! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-indigo-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="jam-digital-score" class="font-bold text-xl text-indigo-600">0</span></span></div>
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-6">
+            <div id="jam-analog" class="bg-gradient-to-br from-yellow-100 to-orange-100 rounded-full w-48 h-48 md:w-56 md:h-56 flex items-center justify-center shadow-xl relative border-8 border-yellow-300">
+              ${renderAnalogClock()}
+            </div>
+            <div class="text-3xl md:text-4xl font-bold text-purple-400">VS</div>
+            <div id="jam-digital-options" class="grid grid-cols-2 gap-3">
+              ${renderDigitalClockOptions()}
+            </div>
+          </div>
+          <div id="jam-digital-feedback" class="text-center h-12"></div>
+        </div>
+      `;
+    }
+
+    function generateJamDigitalQuestion() {
+      const hours = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+      const minutes = [0, 15, 30, 45];
+      const hour = hours[Math.floor(Math.random() * hours.length)];
+      const minute = minutes[Math.floor(Math.random() * minutes.length)];
+      const displayHour = hour > 12 ? hour - 12 : hour;
+      return {
+        hour: hour,
+        minute: minute,
+        displayHour: displayHour,
+        angleHour: (displayHour % 12) * 30 + (minute / 60) * 30,
+        angleMinute: minute * 6
+      };
+    }
+
+    function renderAnalogClock() {
+      const data = gameState.jamDigitalQuestion;
+      const angleHour = data.angleHour;
+      const angleMinute = data.angleMinute;
+      return `
+        <div class="absolute w-4 h-4 bg-purple-600 rounded-full" style="top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;"></div>
+        ${[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((num, i) => {
+          const angle = (i * 30 - 90) * (Math.PI / 180);
+          const x = 50 + 38 * Math.cos(angle);
+          const y = 50 + 38 * Math.sin(angle);
+          return `<div style="position: absolute; left: ${x}%; top: ${y}%; transform: translate(-50%, -50%); font-weight: bold; font-size: 18px; color: #7c3aed;">${num}</div>`;
+        }).join('')}
+        <div style="position: absolute; width: 6px; height: 60px; background: #7c3aed; bottom: 50%; left: 50%; transform-origin: center 100%; transform: translateX(-50%) rotate(${angleHour}deg); border-radius: 3px; z-index: 5;"></div>
+        <div style="position: absolute; width: 4px; height: 80px; background: #ec4899; bottom: 50%; left: 50%; transform-origin: center 100%; transform: translateX(-50%) rotate(${angleMinute}deg); border-radius: 2px; z-index: 6;"></div>
+      `;
+    }
+
+    function renderDigitalClockOptions() {
+      const correct = gameState.jamDigitalQuestion;
+      const correctTime = `${String(correct.hour).padStart(2, '0')}:${String(correct.minute).padStart(2, '0')}`;
+      let options = [correctTime];
+      const allTimes = [];
+      for (let h = 6; h <= 21; h++) {
+        for (let m of [0, 15, 30, 45]) {
+          const time = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+          if (time !== correctTime) allTimes.push(time);
+        }
+      }
+      while (options.length < 4 && allTimes.length > 0) {
+        const randomTime = allTimes[Math.floor(Math.random() * allTimes.length)];
+        if (!options.includes(randomTime)) {
+          options.push(randomTime);
+        }
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map(time => `<button onclick="checkJamDigitalAnswer('${time}')" class="px-4 py-3 bg-gradient-to-br from-indigo-400 to-purple-500 hover:from-indigo-500 hover:to-purple-600 text-white rounded-xl font-bold text-xl md:text-2xl shadow-lg transition-all hover:scale-110 font-mono" id="jam-dig-opt-${time}">${time}</button>`).join('');
+    }
+
+    function checkJamDigitalAnswer(answer) {
+      const correct = gameState.jamDigitalQuestion;
+      const correctTime = `${String(correct.hour).padStart(2, '0')}:${String(correct.minute).padStart(2, '0')}`;
+      const feedback = document.getElementById('jam-digital-feedback');
+      const btn = document.getElementById(`jam-dig-opt-${answer}`);
+      if (answer === correctTime) {
+        gameState.jamDigitalScore++;
+        document.getElementById('jam-digital-score').textContent = gameState.jamDigitalScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! Pukul ${correctTime}</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.jamDigitalQuestion = generateJamDigitalQuestion();
+          document.getElementById('jam-analog').innerHTML = renderAnalogClock();
+          document.getElementById('jam-digital-options').innerHTML = renderDigitalClockOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-400');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correctTime} 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-400'), 500);
+      }
+    }
+
+    // ==================== BACA LATIN ====================
+    function renderBacaLatin() {
+      const container = document.getElementById('game-container');
+      
+      if (!gameState.bacaLatinData) gameState.bacaLatinData = bacaLatinData;
+      if (!gameState.bacaLatinMode) gameState.bacaLatinMode = 'tebak-gambar';
+      if (!gameState.bacaLatinScore) gameState.bacaLatinScore = 0;
+      if (!gameState.bacaLatinQuestion) gameState.bacaLatinQuestion = gameState.bacaLatinData[Math.floor(Math.random() * gameState.bacaLatinData.length)];
+      if (!gameState.bacaLatinAnswers) gameState.bacaLatinAnswers = [];
+      
+      const mode = gameState.bacaLatinMode;
+      const question = gameState.bacaLatinQuestion;
+      
+      // Generate answer options
+      let answers = [question];
+      const shuffledData = [...gameState.bacaLatinData].sort(() => Math.random() - 0.5);
+      for (let item of shuffledData) {
+        if (answers.length < (mode === 'tebak-kata' ? 3 : 4) && !answers.find(a => a.word === item.word)) {
+          answers.push(item);
+        }
+      }
+      gameState.bacaLatinAnswers = answers.sort(() => Math.random() - 0.5);
+      
+      container.innerHTML = `
+        ${gameHeader('Membaca Latin', '📖')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <div class="flex justify-center gap-2 mb-4 flex-wrap">
+            <button onclick="bacaLatinChangeMode('tebak-gambar')" class="px-4 py-2 text-sm md:text-base rounded-full font-bold transition-all ${mode === 'tebak-gambar' ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-600'} hover:scale-105">Tebak Gambar</button>
+            <button onclick="bacaLatinChangeMode('tebak-kata')" class="px-4 py-2 text-sm md:text-base rounded-full font-bold transition-all ${mode === 'tebak-kata' ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-600'} hover:scale-105">Tebak Kata</button>
+            <button onclick="bacaLatinChangeMode('cocok-kata')" class="px-4 py-2 text-sm md:text-base rounded-full font-bold transition-all ${mode === 'cocok-kata' ? 'bg-red-500 text-white' : 'bg-gray-200 text-gray-600'} hover:scale-105">Cocokkan Kata</button>
+          </div>
+          <p class="text-center text-red-600 font-semibold mb-4">
+            ${mode === 'tebak-gambar' ? 'Baca kata dan pilih gambarnya! 👀' : mode === 'tebak-kata' ? 'Lihat gambar dan pilih katanya! 🎯' : 'Cocokkan kata dengan gambarnya! 🎨'}
+          </p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-red-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="baca-latin-score" class="font-bold text-xl text-red-600">${gameState.bacaLatinScore}</span></span></div>
+          
+          ${mode === 'tebak-gambar' ? `
+            <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 mb-6 text-center">
+              <p class="text-sm text-red-600 mb-3 font-semibold">Bacalah kata ini:</p>
+              <div class="text-6xl md:text-7xl font-bold text-red-700 mb-4">${question.word}</div>
+              <p class="text-lg text-red-600">Artinya: <span class="font-bold">${question.meaning}</span></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto mb-6">
+              ${gameState.bacaLatinAnswers.map((opt, i) => `
+                <button onclick="bacaLatinCheckTebakGambar(${i})" class="p-4 bg-gradient-to-br from-red-400 to-orange-500 hover:from-red-500 hover:to-orange-600 text-white rounded-2xl shadow-lg transition-all hover:scale-110 flex flex-col items-center gap-2 baca-latin-btn">
+                  <span class="text-5xl">${opt.emoji}</span>
+                  <span class="font-bold text-sm">${opt.word}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : mode === 'tebak-kata' ? `
+            <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 mb-6 text-center">
+              <p class="text-sm text-red-600 mb-3 font-semibold">Lihat gambar ini, apa namanya?</p>
+              <div class="text-7xl mb-4">${question.emoji}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-6">
+              ${gameState.bacaLatinAnswers.map((opt, i) => `
+                <button onclick="bacaLatinCheckTebakKata(${i})" class="px-3 py-2 bg-gradient-to-br from-orange-400 to-red-500 hover:from-orange-500 hover:to-red-600 text-white font-bold rounded-lg shadow-lg transition-all hover:scale-110 text-sm baca-latin-btn">
+                  ${opt.word}
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-6">
+              <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-6 text-center">
+                <p class="text-sm text-red-600 mb-3 font-semibold">Gambar:</p>
+                <div class="text-7xl">${question.emoji}</div>
+              </div>
+              <div class="bg-gradient-to-br from-orange-50 to-rose-50 rounded-2xl p-6">
+                <p class="text-sm text-red-600 mb-3 font-semibold">Pilih nama yang benar:</p>
+                <div class="space-y-2">
+                  ${gameState.bacaLatinAnswers.map((opt, i) => `
+                    <button onclick="bacaLatinCheckCocokKata(${i})" class="w-full p-3 bg-red-400 hover:bg-red-500 text-white font-bold rounded-lg transition-all hover:scale-105 baca-latin-btn">
+                      ${opt.word}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `}
+          <div id="baca-latin-feedback" class="text-center h-12"></div>
+        </div>
+      `;
+    }
+
+    function bacaLatinChangeMode(mode) {
+      gameState.bacaLatinMode = mode;
+      gameState.bacaLatinQuestion = gameState.bacaLatinData[Math.floor(Math.random() * gameState.bacaLatinData.length)];
+      renderBacaLatin();
+    }
+
+    function bacaLatinCheckTebakGambar(index) {
+      const correct = gameState.bacaLatinQuestion;
+      const selected = gameState.bacaLatinAnswers[index];
+      
+      if (!selected) return;
+      
+      const feedback = document.getElementById('baca-latin-feedback');
+      const buttons = document.querySelectorAll('.baca-latin-btn');
+      const btn = buttons[index];
+      
+      if (selected.word === correct.word) {
+        gameState.bacaLatinScore++;
+        document.getElementById('baca-latin-score').textContent = gameState.bacaLatinScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! Hebat!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        buttons.forEach(b => b.disabled = true);
+        setTimeout(() => {
+          gameState.bacaLatinQuestion = gameState.bacaLatinData[Math.floor(Math.random() * gameState.bacaLatinData.length)];
+          renderBacaLatin();
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-600');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-600'), 500);
+      }
+    }
+
+    function bacaLatinCheckTebakKata(index) {
+      const correct = gameState.bacaLatinQuestion;
+      const selected = gameState.bacaLatinAnswers[index];
+      
+      if (!selected) return;
+      
+      const feedback = document.getElementById('baca-latin-feedback');
+      const buttons = document.querySelectorAll('.baca-latin-btn');
+      const btn = buttons[index];
+      
+      if (selected.word === correct.word) {
+        gameState.bacaLatinScore++;
+        document.getElementById('baca-latin-score').textContent = gameState.bacaLatinScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! ${correct.word}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        buttons.forEach(b => b.disabled = true);
+        setTimeout(() => {
+          gameState.bacaLatinQuestion = gameState.bacaLatinData[Math.floor(Math.random() * gameState.bacaLatinData.length)];
+          renderBacaLatin();
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-600');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-600'), 500);
+      }
+    }
+
+    function bacaLatinCheckCocokKata(index) {
+      const correct = gameState.bacaLatinQuestion;
+      const selected = gameState.bacaLatinAnswers[index];
+      
+      if (!selected) return;
+      
+      const feedback = document.getElementById('baca-latin-feedback');
+      const buttons = document.querySelectorAll('.baca-latin-btn');
+      const btn = buttons[index];
+      
+      if (selected.word === correct.word) {
+        gameState.bacaLatinScore++;
+        document.getElementById('baca-latin-score').textContent = gameState.bacaLatinScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! ${correct.word}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        buttons.forEach(b => b.disabled = true);
+        setTimeout(() => {
+          gameState.bacaLatinQuestion = gameState.bacaLatinData[Math.floor(Math.random() * gameState.bacaLatinData.length)];
+          renderBacaLatin();
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-600');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-600'), 500);
+      }
+    }
+
+    // ==================== BACA 2 HURUF ARAB ====================
+    function renderMembacaHurufArabKombinasi() {
+      gameState.membacaKombinasiScore = 0;
+      gameState.membacaKombinasiQuestion = membacaHurufArabKombinasiData[Math.floor(Math.random() * membacaHurufArabKombinasiData.length)];
+      gameState.membacaKombinasiAnswers = [];
+      const container = document.getElementById('game-container');
+      const question = gameState.membacaKombinasiQuestion;
+      const arabicCombined = question.arabics.join('');
+      
+      // Generate answers
+      let answers = [question];
+      const shuffled = [...membacaHurufArabKombinasiData].sort(() => Math.random() - 0.5);
+      for (let item of shuffled) {
+        if (answers.length < 4 && !answers.find(a => a.read === item.read)) {
+          answers.push(item);
+        }
+      }
+      gameState.membacaKombinasiAnswers = answers.sort(() => Math.random() - 0.5);
+      
+      container.innerHTML = `
+        ${gameHeader('Baca 2 Huruf Arab', '🔗')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-emerald-600 font-semibold mb-4">Baca 2 huruf Arab dan pilih jawabannya! 👀</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-emerald-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="membaca-kombinasi-score" class="font-bold text-xl text-emerald-600">0</span></span></div>
+          <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-8 mb-6 text-center">
+            <p class="text-sm text-emerald-600 mb-3 font-semibold">Bacalah kombinasi huruf ini:</p>
+            <div class="text-8xl font-bold text-emerald-700 mb-4 arabic-font">${arabicCombined}</div>
+            <p class="text-lg text-emerald-600">Huruf 1: <span class="font-bold text-2xl">${question.arabics[0]}</span> | Huruf 2: <span class="font-bold text-2xl">${question.arabics[1]}</span></p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto mb-6">
+            ${gameState.membacaKombinasiAnswers.map((opt, i) => `
+              <button onclick="membacaKombinasiCheck(${i})" class="p-4 bg-gradient-to-br from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white rounded-2xl shadow-lg transition-all hover:scale-110 flex flex-col items-center gap-2 membaca-kombinasi-btn">
+                <span class="text-4xl font-bold">${opt.read}</span>
+                <span class="text-sm">${opt.arabics.join('')}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="membaca-kombinasi-feedback" class="text-center h-12"></div>
+        </div>
+      `;
+    }
+
+    function membacaKombinasiCheck(index) {
+      const correct = gameState.membacaKombinasiQuestion;
+      const selected = gameState.membacaKombinasiAnswers[index];
+      
+      if (!selected) return;
+      
+      const feedback = document.getElementById('membaca-kombinasi-feedback');
+      const buttons = document.querySelectorAll('.membaca-kombinasi-btn');
+      const btn = buttons[index];
+      
+      if (selected.read === correct.read) {
+        gameState.membacaKombinasiScore++;
+        document.getElementById('membaca-kombinasi-score').textContent = gameState.membacaKombinasiScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">ممت��ز! ${correct.read}!</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        buttons.forEach(b => b.disabled = true);
+        setTimeout(() => {
+          gameState.membacaKombinasiQuestion = membacaHurufArabKombinasiData[Math.floor(Math.random() * membacaHurufArabKombinasiData.length)];
+          renderMembacaHurufArabKombinasi();
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'bg-red-500');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! Jawaban: ${correct.read} ����</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-red-500'), 500);
+      }
+    }
+
+    // ==================== MENU LIST ARAB ====================
+    function renderMenuListArab() {
+      gameState.arabListPage = 0;
+      const itemsPerPage = 5;
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Daftar Kosakata Arab', '📋')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <p class="text-center text-teal-600 font-semibold mb-4">Pelajari kosakata Arab yang berguna! ��</p>
+          <div id="arab-list-container" class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-6 mb-6">
+            ${renderArabListItems(itemsPerPage)}
+          </div>
+          <div class="flex justify-center gap-4">
+            <button onclick="prevArabListPage(${itemsPerPage})" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105" id="prev-arab-btn">← Sebelum</button>
+            <button onclick="nextArabListPage(${itemsPerPage})" class="bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105" id="next-arab-btn">Berikut →</button>
+          </div>
+          <div class="text-center mt-4"><p id="arab-page-info" class="text-teal-600 font-bold">Halaman 1 dari ${Math.ceil(bacaArabData.length / itemsPerPage)}</p></div>
+        </div>
+      `;
+      updateArabListButtons(itemsPerPage);
+    }
+
+    function renderArabListItems(itemsPerPage) {
+      const startIdx = gameState.arabListPage * itemsPerPage;
+      const endIdx = startIdx + itemsPerPage;
+      const items = bacaArabData.slice(startIdx, endIdx);
+      return items.map(item => `
+        <div class="bg-white rounded-xl p-4 mb-3 shadow-md hover:shadow-lg transition-all hover:scale-102 border-l-4 border-teal-500">
+          <div class="flex items-center justify-between">
+            <div class="flex-1">
+              <div class="text-4xl font-bold text-teal-700 arabic-font mb-2">${item.arabic}</div>
+              <div class="text-xl font-bold text-teal-600 mb-1">${item.read}</div>
+              <div class="text-lg text-gray-700">${item.meaning}</div>
+            </div>
+            <div class="text-5xl">${item.emoji}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateArabListButtons(itemsPerPage) {
+      const totalPages = Math.ceil(bacaArabData.length / itemsPerPage);
+      document.getElementById('prev-arab-btn').disabled = gameState.arabListPage === 0;
+      document.getElementById('next-arab-btn').disabled = gameState.arabListPage >= totalPages - 1;
+      document.getElementById('arab-page-info').textContent = `Halaman ${gameState.arabListPage + 1} dari ${totalPages}`;
+    }
+
+    function nextArabListPage(itemsPerPage) {
+      const totalPages = Math.ceil(bacaArabData.length / itemsPerPage);
+      if (gameState.arabListPage < totalPages - 1) {
+        gameState.arabListPage++;
+        const container = document.getElementById('arab-list-container');
+        container.innerHTML = renderArabListItems(itemsPerPage);
+        updateArabListButtons(itemsPerPage);
+        container.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function prevArabListPage(itemsPerPage) {
+      if (gameState.arabListPage > 0) {
+        gameState.arabListPage--;
+        const container = document.getElementById('arab-list-container');
+        container.innerHTML = renderArabListItems(itemsPerPage);
+        updateArabListButtons(itemsPerPage);
+        container.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ==================== WARNA ====================
+    function renderWarna() {
+      gameState.warnaScore = 0;
+      gameState.warnaQuestion = colorData10[Math.floor(Math.random() * colorData10.length)];
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Belajar Warna', '🎨')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-violet-600 font-semibold mb-4">Pilih warna yang diminta! 🎯</p>
+          <div class="text-center mb-4"><span class="inline-flex items-center gap-2 bg-violet-100 px-4 py-2 rounded-full"><span class="text-2xl">⭐</span><span id="warna-score" class="font-bold text-xl text-violet-600">0</span></span></div>
+          <div class="bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl p-8 mb-6 text-center">
+            <p class="text-sm text-violet-600 mb-4 font-semibold">Cari warna ini:</p>
+            <div class="flex items-center justify-center gap-4">
+              <div id="warna-display" class="w-24 h-24 md:w-32 md:h-32 rounded-2xl shadow-lg border-4 border-white" style="background-color: ${gameState.warnaQuestion.warna}"></div>
+              <div class="text-5xl font-bold text-violet-700">${gameState.warnaQuestion.nama}</div>
+            </div>
+          </div>
+          <div id="warna-options" class="grid grid-cols-5 gap-3 max-w-2xl mx-auto mb-6">
+            ${renderWarnaOptions()}
+          </div>
+          <div id="warna-feedback" class="text-center h-12"></div>
+        </div>
+      `;
+    }
+
+    function renderWarnaOptions() {
+      const correct = gameState.warnaQuestion;
+      let options = [correct];
+      while (options.length < 10) {
+        const random = colorData10[Math.floor(Math.random() * colorData10.length)];
+        if (!options.find(o => o.id === random.id)) {
+          options.push(random);
+        }
+      }
+      options.sort(() => Math.random() - 0.5);
+      return options.map((opt, i) => `<button onclick="checkWarna(${i})" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border-4 border-white hover:border-gray-300 transition-all hover:scale-110" style="background-color: ${opt.warna}" id="warna-opt-${i}" title="${opt.nama}"></button>`).join('');
+    }
+
+    function checkWarna(index) {
+      const correct = gameState.warnaQuestion;
+      let options = [correct];
+      while (options.length < 10) {
+        const random = colorData10[Math.floor(Math.random() * colorData10.length)];
+        if (!options.find(o => o.id === random.id)) {
+          options.push(random);
+        }
+      }
+      options.sort(() => Math.random() - 0.5);
+      const selected = options[index];
+      const feedback = document.getElementById('warna-feedback');
+      const btn = document.getElementById(`warna-opt-${index}`);
+      if (selected.id === correct.id) {
+        gameState.warnaScore++;
+        document.getElementById('warna-score').textContent = gameState.warnaScore;
+        btn.classList.add('ring-4', 'ring-green-500');
+        feedback.innerHTML = `<div class="flex items-center justify-center gap-2"><span class="text-3xl animate-bounce-slow">🎉</span><span class="text-green-600 font-bold text-xl">Benar! ${correct.nama}</span><span class="text-3xl animate-bounce-slow">🎉</span></div>`;
+        showReward();
+        setTimeout(() => {
+          gameState.warnaQuestion = colorData10[Math.floor(Math.random() * colorData10.length)];
+          document.getElementById('warna-display').style.backgroundColor = gameState.warnaQuestion.warna;
+          document.getElementById('warna-options').innerHTML = renderWarnaOptions();
+          feedback.innerHTML = '';
+        }, 1500);
+      } else {
+        btn.classList.add('animate-wiggle', 'ring-2', 'ring-red-500');
+        feedback.innerHTML = `<p class="text-red-500 font-bold">Coba lagi! 💪</p>`;
+        setTimeout(() => btn.classList.remove('animate-wiggle', 'ring-2', 'ring-red-500'), 500);
+      }
+    }
+
+    // ==================== KALENDER MASEHI ====================
+    function renderKalenderMasehi() {
+      const bulanMasehi = [
+        { nomor: '1', nama: 'Januari', emoji: '❄️', hari: 31 },
+        { nomor: '2', nama: 'Februari', emoji: '����', hari: 28 },
+        { nomor: '3', nama: 'Maret', emoji: '🌷', hari: 31 },
+        { nomor: '4', nama: 'April', emoji: '🌧️', hari: 30 },
+        { nomor: '5', nama: 'Mei', emoji: '🌺', hari: 31 },
+        { nomor: '6', nama: 'Juni', emoji: '☀️', hari: 30 },
+        { nomor: '7', nama: 'Juli', emoji: '🏖️', hari: 31 },
+        { nomor: '8', nama: 'Agustus', emoji: '🎆', hari: 31 },
+        { nomor: '9', nama: 'September', emoji: '🍂', hari: 30 },
+        { nomor: '10', nama: 'Oktober', emoji: '🎃', hari: 31 },
+        { nomor: '11', nama: 'November', emoji: '🍁', hari: 30 },
+        { nomor: '12', nama: 'Desember', emoji: '🎄', hari: 31 }
+      ];
+      gameState.bulanIndex = 0;
+      gameState.bulanMasehi = bulanMasehi;
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Kalender Masehi', '📅')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-red-600 font-semibold mb-6">Pelajari 12 bulan dalam setahun! 🗓️</p>
+          <div class="bg-gradient-to-br from-red-100 to-rose-100 rounded-2xl p-8 text-center mb-6">
+            <div id="month-emoji" class="text-7xl mb-4 animate-bounce-slow">${bulanMasehi[0].emoji}</div>
+            <div id="month-number" class="text-4xl font-bold text-red-600 mb-2">${bulanMasehi[0].nomor}</div>
+            <div id="month-name" class="text-5xl font-bold text-red-700 mb-2">${bulanMasehi[0].nama}</div>
+            <div id="month-days" class="text-2xl text-red-600">📅 ${bulanMasehi[0].hari} hari</div>
+          </div>
+          <div class="flex justify-center gap-4">
+            <button onclick="prevBulanMasehi()" class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">← Sebelum</button>
+            <button onclick="nextBulanMasehi()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Berikut →</button>
+          </div>
+          <div class="mt-6 grid grid-cols-6 gap-2">
+            ${bulanMasehi.map((b, i) => `<button onclick="goToBulanMasehi(${i})" class="w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110 ${i === 0 ? 'ring-2 ring-red-500 ring-offset-2' : ''}" id="bulan-masehi-btn-${i}">${b.emoji}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBulanMasehiDisplay() {
+      const bulan = gameState.bulanMasehi[gameState.bulanIndex];
+      document.getElementById('month-emoji').textContent = bulan.emoji;
+      document.getElementById('month-number').textContent = bulan.nomor;
+      document.getElementById('month-name').textContent = bulan.nama;
+      document.getElementById('month-days').textContent = `📅 ${bulan.hari} hari`;
+      gameState.bulanMasehi.forEach((_, i) => {
+        const btn = document.getElementById(`bulan-masehi-btn-${i}`);
+        if (btn) {
+          if (i === gameState.bulanIndex) {
+            btn.className = 'w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110 ring-2 ring-red-500 ring-offset-2';
+          } else {
+            btn.className = 'w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110';
+          }
+        }
+      });
+    }
+
+    function prevBulanMasehi() {
+      gameState.bulanIndex = (gameState.bulanIndex - 1 + gameState.bulanMasehi.length) % gameState.bulanMasehi.length;
+      updateBulanMasehiDisplay();
+    }
+
+    function nextBulanMasehi() {
+      gameState.bulanIndex = (gameState.bulanIndex + 1) % gameState.bulanMasehi.length;
+      updateBulanMasehiDisplay();
+    }
+
+    function goToBulanMasehi(index) {
+      gameState.bulanIndex = index;
+      updateBulanMasehiDisplay();
+    }
+
+    // ==================== KALENDER HIJRIYAH ====================
+    function renderKalenderHijriyah() {
+      const bulanHijriyah = [
+        { nomor: '1', nama: 'Muharram', emoji: '🌙', hari: 30 },
+        { nomor: '2', nama: 'Safar', emoji: '���️', hari: 29 },
+        { nomor: '3', nama: 'Rabi\'ul Awal', emoji: '🌸', hari: 30 },
+        { nomor: '4', nama: 'Rabi\'ul Akhir', emoji: '🌺', hari: 29 },
+        { nomor: '5', nama: 'Jumada\'ul Awal', emoji: '❄️', hari: 30 },
+        { nomor: '6', nama: 'Jumada\'ul Akhir', emoji: '🌧️', hari: 29 },
+        { nomor: '7', nama: 'Rajab', emoji: '⭐', hari: 30 },
+        { nomor: '8', nama: 'Syakban', emoji: '🌙', hari: 29 },
+        { nomor: '9', nama: 'Ramadan', emoji: '���', hari: 30 },
+        { nomor: '10', nama: 'Syawwal', emoji: '🎉', hari: 29 },
+        { nomor: '11', nama: 'Dzulqo\'dah', emoji: '🐑', hari: 30 },
+        { nomor: '12', nama: 'Dzulhijjah', emoji: '🕌', hari: 29 }
+      ];
+      gameState.bulanHijriIndex = 0;
+      gameState.bulanHijriyah = bulanHijriyah;
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Kalender Hijriyah', '🕌')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-green-600 font-semibold mb-6">Pelajari 12 bulan Hijriyah! 📖</p>
+          <div class="bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl p-8 text-center mb-6">
+            <div id="hijri-emoji" class="text-7xl mb-4 animate-bounce-slow">${bulanHijriyah[0].emoji}</div>
+            <div id="hijri-number" class="text-4xl font-bold text-green-600 mb-2">${bulanHijriyah[0].nomor}</div>
+            <div id="hijri-name" class="text-5xl font-bold text-green-700 mb-2 arabic-font">${bulanHijriyah[0].nama}</div>
+            <div id="hijri-days" class="text-2xl text-green-600">📅 ${bulanHijriyah[0].hari} hari</div>
+          </div>
+          <div class="flex justify-center gap-4">
+            <button onclick="prevBulanHijri()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">← Sebelum</button>
+            <button onclick="nextBulanHijri()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Berikut →</button>
+          </div>
+          <div class="mt-6 grid grid-cols-6 gap-2">
+            ${bulanHijriyah.map((b, i) => `<button onclick="goToBulanHijri(${i})" class="w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110 ${i === 0 ? 'ring-2 ring-green-500 ring-offset-2' : ''}" id="bulan-hijri-btn-${i}">${b.emoji}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBulanHijriDisplay() {
+      const bulan = gameState.bulanHijriyah[gameState.bulanHijriIndex];
+      document.getElementById('hijri-emoji').textContent = bulan.emoji;
+      document.getElementById('hijri-number').textContent = bulan.nomor;
+      document.getElementById('hijri-name').textContent = bulan.nama;
+      document.getElementById('hijri-days').textContent = `📅 ${bulan.hari} hari`;
+      gameState.bulanHijriyah.forEach((_, i) => {
+        const btn = document.getElementById(`bulan-hijri-btn-${i}`);
+        if (btn) {
+          if (i === gameState.bulanHijriIndex) {
+            btn.className = 'w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110 ring-2 ring-green-500 ring-offset-2';
+          } else {
+            btn.className = 'w-12 h-12 rounded-full text-2xl shadow transition-all hover:scale-110';
+          }
+        }
+      });
+    }
+
+    function prevBulanHijri() {
+      gameState.bulanHijriIndex = (gameState.bulanHijriIndex - 1 + gameState.bulanHijriyah.length) % gameState.bulanHijriyah.length;
+      updateBulanHijriDisplay();
+    }
+
+    function nextBulanHijri() {
+      gameState.bulanHijriIndex = (gameState.bulanHijriIndex + 1) % gameState.bulanHijriyah.length;
+      updateBulanHijriDisplay();
+    }
+
+    function goToBulanHijri(index) {
+      gameState.bulanHijriIndex = index;
+      updateBulanHijriDisplay();
+    }
+
+    // ==================== MEWARNAI ====================
+    function renderMewarnai() {
+      const container = document.getElementById('game-container');
+      gameState.mewarnaiColor = '#ff0000';
+      gameState.swatchColors = { 'swatch-1': 'white', 'swatch-2': 'white', 'swatch-3': 'white', 'swatch-4': 'white', 'swatch-5': 'white', 'swatch-6': 'white' };
+      let colorButtons = colorData10.map(c => `<button onclick="selectMewarnaiColor('${c.warna}')" class="w-12 h-12 rounded-lg shadow-lg border-4 transition-all hover:scale-110 mewarnai-color-btn" data-color="${c.warna}" style="background-color: ${c.warna}; border-color: ${gameState.mewarnaiColor === c.warna ? 'black' : 'white'};"></button>`).join('');
+      container.innerHTML = `
+        ${gameHeader('Mewarnai', '🖍️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-4xl mx-auto">
+          <p class="text-center text-pink-600 font-semibold mb-4">Pilih warna dan mewarnai gambar! 🎨</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <p class="text-center font-bold text-pink-600 mb-3">Pilih Warna</p>
+              <div class="grid grid-cols-5 gap-2">
+                ${colorButtons}
+              </div>
+            </div>
+            <div class="col-span-2">
+              <p class="text-center font-bold text-pink-600 mb-3">Kanvas</p>
+              <div class="bg-white rounded-xl shadow-lg p-4 flex justify-center">
+                <div class="grid gap-3" style="grid-template-columns: repeat(2, 1fr);">
+                  <button onclick="colorSwatch('swatch-1')" class="w-24 h-24 rounded-lg border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-1']}; cursor: pointer;"></button>
+                  <button onclick="colorSwatch('swatch-2')" class="w-24 h-24 rounded-full border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-2']}; cursor: pointer;"></button>
+                  <button onclick="colorSwatch('swatch-3')" class="w-24 h-24 rounded-lg border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-3']}; cursor: pointer;"></button>
+                  <button onclick="colorSwatch('swatch-4')" class="w-24 h-24 rounded-lg border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-4']}; cursor: pointer;"></button>
+                  <button onclick="colorSwatch('swatch-5')" class="w-24 h-24 rounded-lg border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-5']}; cursor: pointer;"></button>
+                  <button onclick="colorSwatch('swatch-6')" class="w-24 h-24 rounded-lg border-2 border-black transition-all hover:scale-110" style="background-color: ${gameState.swatchColors['swatch-6']}; cursor: pointer;"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-6">
+            <button onclick="resetMewarnai()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Reset</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMewarnaiColor(color) {
+      gameState.mewarnaiColor = color;
+      document.querySelectorAll('.mewarnai-color-btn').forEach(btn => {
+        btn.style.borderColor = btn.dataset.color === color ? 'black' : 'white';
+      });
+    }
+
+    function colorSwatch(swatchId) {
+      gameState.swatchColors[swatchId] = gameState.mewarnaiColor;
+      const btn = document.querySelector(`button[onclick="colorSwatch('${swatchId}')"]`);
+      if (btn) {
+        btn.style.backgroundColor = gameState.mewarnaiColor;
+      }
+      showReward();
+    }
+
+    function resetMewarnai() {
+      gameState.swatchColors = { 'swatch-1': 'white', 'swatch-2': 'white', 'swatch-3': 'white', 'swatch-4': 'white', 'swatch-5': 'white', 'swatch-6': 'white' };
+      document.querySelectorAll('button[onclick^="colorSwatch"]').forEach(btn => {
+        btn.style.backgroundColor = 'white';
+      });
+    }
+
+    // ==================== GUNTING TEMPEL ====================
+    function renderGuntingTempel() {
+      const container = document.getElementById('game-container');
+      gameState.guntingItems = [
+        { emoji: '🍎', x: 20, y: 20 },
+        { emoji: '���', x: 70, y: 25 },
+        { emoji: '🦋', x: 85, y: 55 },
+        { emoji: '🌻', x: 50, y: 15 },
+        { emoji: '🐝', x: 15, y: 60 },
+        { emoji: '🐞', x: 75, y: 70 },
+        { emoji: '🌺', x: 30, y: 75 },
+        { emoji: '🍋', x: 60, y: 50 },
+        { emoji: '⭐', x: 80, y: 20 },
+        { emoji: '❤️', x: 40, y: 40 }
+      ];
+      container.innerHTML = `
+        ${gameHeader('Gunting & Tempel', '✂️')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <p class="text-center text-blue-600 font-semibold mb-4">Klik gambar untuk menggunting & menempel! ����</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <p class="text-center font-bold text-blue-600 mb-3">Gambar untuk Digunting</p>
+              <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6 h-96 relative overflow-hidden">
+                ${gameState.guntingItems.map((item, i) => `<button onclick="guntingItem(${i})" class="absolute text-5xl hover:scale-110 transition-all transform hover:rotate-12" style="left: ${item.x}%; top: ${item.y}%; cursor: pointer; background:none; border:none; padding:0;">${item.emoji}</button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <p class="text-center font-bold text-blue-600 mb-3">Lembar Tempel</p>
+              <div id="lembar-tempel" class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 h-96 border-4 border-dashed border-green-300 flex flex-wrap content-start gap-4 overflow-auto">
+                <p id="empty-text" class="w-full text-center text-gray-400 text-lg font-semibold">Tempel di sini! 📋</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-6">
+            <button onclick="resetGuntingTempel()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Reset</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function guntingItem(index) {
+      const item = gameState.guntingItems[index];
+      const lembar = document.getElementById('lembar-tempel');
+      const emptyText = document.getElementById('empty-text');
+      if (emptyText) emptyText.remove();
+      const sticker = document.createElement('div');
+      sticker.className = 'text-4xl animate-pop';
+      sticker.textContent = item.emoji;
+      lembar.appendChild(sticker);
+      showReward();
+    }
+
+    function resetGuntingTempel() {
+      const lembar = document.getElementById('lembar-tempel');
+      lembar.innerHTML = '<p id="empty-text" class="w-full text-center text-gray-400 text-lg font-semibold">Tempel di sini! 📋</p>';
+    }
+
+    // ==================== MENCOCOK ====================
+    function renderMencocok() {
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Mencocok', '🎯')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <p class="text-center text-yellow-600 font-semibold mb-4">Klik titik-titik untuk mencocok gambar! 🎯</p>
+          <div class="flex justify-center mb-6">
+            <svg viewBox="0 0 400 400" class="w-full max-w-md bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl shadow-lg">
+              <circle cx="200" cy="100" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="260" cy="140" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="280" cy="200" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="240" cy="280" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="160" cy="300" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="80" cy="280" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="40" cy="200" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="100" cy="140" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="120" cy="160" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+              <circle cx="200" cy="150" r="8" class="mencocok-dot" onclick="cocokDot(this)" style="cursor:pointer;fill:white;stroke:black;stroke-width:2"/>
+            </svg>
+          </div>
+          <div class="text-center">
+            <p id="cocok-score" class="text-2xl font-bold text-yellow-600 mb-4">Sudah cocok: 0/10 titik</p>
+            <button onclick="resetMencocok()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Reset</button>
+          </div>
+        </div>
+      `;
+      gameState.cocokCount = 0;
+    }
+
+    function cocokDot(element) {
+      element.classList.add('animate-pop');
+      element.setAttribute('fill', '#fbbf24');
+      gameState.cocokCount = (gameState.cocokCount || 0) + 1;
+      document.getElementById('cocok-score').textContent = `Sudah cocok: ${gameState.cocokCount}/10 titik`;
+      showReward();
+    }
+
+    function resetMencocok() {
+      document.querySelectorAll('.mencocok-dot').forEach(dot => {
+        dot.setAttribute('fill', 'white');
+        dot.classList.remove('animate-pop');
+      });
+      gameState.cocokCount = 0;
+      document.getElementById('cocok-score').textContent = 'Sudah cocok: 0/10 titik';
+    }
+
+    // ==================== MOZAIK ====================
+    function renderMozaik() {
+      const container = document.getElementById('game-container');
+      gameState.mozaikGrid = Array(16).fill(null);
+      container.innerHTML = `
+        ${gameHeader('Mozaik', '🧩')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-2xl mx-auto">
+          <p class="text-center text-purple-600 font-semibold mb-4">Pilih warna dan klik kotak untuk membuat mozaik! 🎨</p>
+          <div class="text-center mb-4">
+            <p class="font-bold text-purple-600">Pilih Warna:</p>
+            <div class="flex justify-center gap-2 mt-2 flex-wrap">
+              ${colorData10.map(c => `<button onclick="selectMozaikColor('${c.warna}')" class="w-12 h-12 rounded-lg shadow-lg border-4 ${gameState.mozaikColor === c.warna ? 'border-black' : 'border-gray-200'} transition-all" style="background-color: ${c.warna}"></button>`).join('')}
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 mb-6 flex justify-center">
+            <div class="grid gap-1" style="grid-template-columns: repeat(4, 1fr);">
+              ${gameState.mozaikGrid.map((color, i) => `<button onclick="clickMozaikBox(${i})" class="w-16 h-16 border-2 border-gray-300 rounded transition-all hover:scale-105" style="background-color: ${color || 'white'}"></button>`).join('')}
+            </div>
+          </div>
+          <div class="text-center">
+            <button onclick="resetMozaik()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Reset</button>
+          </div>
+        </div>
+      `;
+      gameState.mozaikColor = '#ff0000';
+    }
+
+    function selectMozaikColor(color) {
+      gameState.mozaikColor = color;
+    }
+
+    function clickMozaikBox(index) {
+      gameState.mozaikGrid[index] = gameState.mozaikColor;
+      document.querySelectorAll('[onclick^="clickMozaikBox"]')[index].style.backgroundColor = gameState.mozaikColor;
+      showReward();
+    }
+
+    function resetMozaik() {
+      gameState.mozaikGrid = Array(16).fill(null);
+      document.querySelectorAll('[onclick^="clickMozaikBox"]').forEach(box => {
+        box.style.backgroundColor = 'white';
+      });
+    }
+
+    // ==================== KOLASE ====================
+    function renderKolase() {
+      const container = document.getElementById('game-container');
+      container.innerHTML = `
+        ${gameHeader('Kolase', '🎨')}
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl max-w-3xl mx-auto">
+          <p class="text-center text-green-600 font-semibold mb-4">Klik bahan untuk menempel di kanvas! 🎨</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <p class="text-center font-bold text-green-600 mb-3">Bahan Kolase</p>
+              <div class="grid grid-cols-2 gap-3">
+                ${['📄', '✨', '🌈', '💚', '����', '🧡', '💜', '❤��'].map((emoji, i) => `<button onclick="selectKolaseMaterial('${emoji}')" class="text-4xl p-3 bg-green-100 rounded-lg hover:bg-green-200 transition-all hover:scale-110">${emoji}</button>`).join('')}
+              </div>
+            </div>
+            <div class="col-span-2">
+              <p class="text-center font-bold text-green-600 mb-3">Kanvas Kolase</p>
+              <div id="kolase-canvas" class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 h-80 border-4 border-dashed border-green-300 flex flex-wrap content-start gap-3 overflow-auto">
+                <p id="kolase-empty" class="w-full text-center text-gray-400 text-lg font-semibold">Tempel bahan di sini! 🎨</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-6">
+            <button onclick="resetKolase()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-all hover:scale-105">Reset</button>
+          </div>
+        </div>
+      `;
+      gameState.selectedMaterial = '';
+    }
+
+    function selectKolaseMaterial(emoji) {
+      gameState.selectedMaterial = emoji;
+      const canvas = document.getElementById('kolase-canvas');
+      if (canvas) {
+        const empty = document.getElementById('kolase-empty');
+        if (empty) empty.remove();
+        const material = document.createElement('div');
+        material.className = 'text-4xl animate-pop';
+        material.textContent = emoji;
+        canvas.appendChild(material);
+        showReward();
+      }
+    }
+
+    function resetKolase() {
+      const canvas = document.getElementById('kolase-canvas');
+      canvas.innerHTML = '<p id="kolase-empty" class="w-full text-center text-gray-400 text-lg font-semibold">Tempel bahan di sini! 🎨</p>';
+    }
+
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bab02b253134ad0',t:'MTc2Nzg2ODEzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
